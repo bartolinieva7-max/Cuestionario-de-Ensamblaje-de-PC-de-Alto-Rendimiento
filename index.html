@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Cuestionario: Ensamblaje de PC de Alto Rendimiento</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f5f0ea 0%, #fde8e8 100%);
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+            padding: 1rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-wrapper {
+            max-width: 780px;
+            width: 100%;
+            margin: 0 auto;
+            background: #fffef8;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(210, 180, 160, 0.3);
+            padding: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid #f3e0d0;
+            padding-bottom: 0.7rem;
+        }
+
+        .header h1 {
+            font-size: 1.7rem;
+            background: linear-gradient(135deg, #9b8c7c, #c9a9a9);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.2px;
+        }
+
+        .sub {
+            color: #b0a0a0;
+            font-size: 0.85rem;
+            margin-top: 0.2rem;
+        }
+
+        .progress-area {
+            background: #faf2e8;
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #7a6a5a;
+        }
+
+        .question-counter {
+            font-weight: 600;
+            background: #e6d9d0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+        }
+
+        .score-badge {
+            background: #d4e0e8;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.3rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f2e4da;
+        }
+
+        .question-text {
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: #5a4a3a;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.6rem 0.8rem;
+            border-radius: 1rem;
+            background: #fefaf5;
+            border: 1px solid #eeddcc;
+            transition: all 0.15s;
+        }
+
+        .option:hover {
+            background: #fff4ea;
+            border-color: #d4bcac;
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.2rem;
+            height: 1.2rem;
+            border: 2px solid #c0a898;
+            border-radius: 50%;
+            margin-top: 0.1rem;
+            cursor: pointer;
+            background: white;
+            flex-shrink: 0;
+        }
+
+        input[type="radio"]:checked {
+            background-color: #8fbc8f;
+            border-color: #8fbc8f;
+            box-shadow: inset 0 0 0 3px white;
+        }
+
+        .option label {
+            flex: 1;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            cursor: pointer;
+            color: #6a5a4a;
+            font-weight: 500;
+        }
+
+        .feedback {
+            margin-top: 0.8rem;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            background: #fef7e8;
+            border-left: 5px solid;
+            line-height: 1.4;
+            color: #5e5a5a;
+        }
+
+        .feedback.correct {
+            border-left-color: #9bc4a0;
+            background: #f0f9ef;
+        }
+
+        .feedback.incorrect {
+            border-left-color: #e6b8b8;
+            background: #fff5f0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            border: none;
+            background: #e2d4cc;
+            color: #7a6a5a;
+            font-weight: 600;
+            padding: 0.6rem 1.3rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .btn-primary {
+            background: #cfe3cf;
+            color: #5a6e5a;
+        }
+
+        .btn-primary:hover {
+            background: #bdd8bd;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: #f0e0d8;
+            color: #8a6a6a;
+        }
+
+        .btn-secondary:hover {
+            background: #e8d0c8;
+        }
+
+        .btn-reset {
+            background: #ffe0b5;
+            color: #b87c4a;
+        }
+
+        .btn-reset:hover {
+            background: #ffd6a0;
+        }
+
+        .results-area {
+            margin-top: 1.5rem;
+            background: #fcf8f0;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border: 1px solid #eeddcc;
+            display: none;
+        }
+
+        .results-area h3 {
+            color: #8a6e5e;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-summary {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: bold;
+            color: #7a6a5a;
+        }
+
+        .result-detail {
+            max-height: 260px;
+            overflow-y: auto;
+            font-size: 0.8rem;
+        }
+
+        .result-item {
+            padding: 0.4rem;
+            border-bottom: 1px solid #eeddcc;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 1.2rem;
+            color: #c0b0a0;
+        }
+
+        @media (max-width: 550px) {
+            .quiz-wrapper {
+                padding: 1rem;
+            }
+            .question-text {
+                font-size: 0.98rem;
+            }
+            .option label {
+                font-size: 0.88rem;
+            }
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper">
+    <div class="header">
+        <h1>⚡ Ensamblaje de PC de Alto Rendimiento</h1>
+        <div class="sub">Componentes, montaje, optimización y buenas prácticas</div>
+    </div>
+
+    <div class="progress-area">
+        <span class="question-counter" id="questionCounter">Pregunta 1 / 20</span>
+        <span class="score-badge" id="liveScore">✅ Aciertos: 0</span>
+    </div>
+
+    <div id="questionContainer"></div>
+
+    <div class="nav-buttons">
+        <button id="prevBtn" class="btn btn-secondary">◀ Anterior</button>
+        <button id="nextBtn" class="btn btn-primary">Siguiente ▶</button>
+        <button id="resetBtn" class="btn btn-reset">⟳ Reiniciar</button>
+    </div>
+
+    <div id="resultsPanel" class="results-area"></div>
+    <footer>📌 Selecciona una opción → retroalimentación inmediata. Al finalizar, revisa tu puntuación.</footer>
+</div>
+
+<script>
+    // ==================== DATOS DEL CUESTIONARIO (20 preguntas) ====================
+    const questionsData = [
+        { text: "¿Cuál es uno de los beneficios clave de optar por un ensamblaje personalizado en lugar de uno preensamblado?",
+          options: ["Aumentar los márgenes comerciales de los fabricantes.", "Optimización de costos al invertir el presupuesto directamente en potencia bruta.", "Limitar el rendimiento para que sea igual en todos los usuarios."],
+          correct: "B",
+          explanation: "Correcta (B): El ensamblaje personalizado evita sobreprecios comerciales. A es incorrecto (el usuario busca lo contrario); C es erróneo, se busca personalización absoluta."
+        },
+        { text: "¿Qué factores definen el rendimiento real de un procesador (CPU) moderno?",
+          options: ["Únicamente el número de núcleos.", "La marca del fabricante (Intel o AMD).", "La velocidad de reloj (GHz), el IPC y la memoria caché (L1, L2, L3)."],
+          correct: "C",
+          explanation: "Correcta (C): Velocidad, IPC y caché son clave. A es insuficiente; B es incorrecta, la marca no define rendimiento por sí sola."
+        },
+        { text: "En el mercado de 2024, ¿qué procesador lidera el segmento de AMD mencionado en las fuentes?",
+          options: ["Core i9-14900K.", "Ryzen 9 7950X3D.", "DDR5 6000MHz."],
+          correct: "B",
+          explanation: "Correcta (B): Ryzen 9 7950X3D es el líder de AMD. A es líder Intel; C es memoria RAM."
+        },
+        { text: "¿Qué mejora técnica ofrece la memoria DDR5 en comparación con la DDR4?",
+          options: ["Hasta un 50% más de ancho de banda.", "Una mayor latencia para procesar datos más lento.", "Es compatible físicamente con ranuras DDR4."],
+          correct: "A",
+          explanation: "Correcta (A): DDR5 ofrece hasta ~50% más ancho de banda. B es falso (busca menor latencia); C es falso (no compatible físicamente)."
+        },
+        { text: "Para gaming avanzado y edición profesional, ¿cuál es la capacidad de RAM recomendada?",
+          options: ["8GB en un solo módulo.", "16GB como estándar mínimo.", "32GB en configuración Dual o Quad-Channel."],
+          correct: "C",
+          explanation: "Correcta (C): 32GB en dual/quad-channel para tareas exigentes. A insuficiente; B es mínimo para uso general, no avanzado."
+        },
+        { text: "¿Cuál es la principal ventaja de una unidad NVMe PCIe Gen 5 sobre un SSD SATA?",
+          options: ["Ofrece almacenamiento masivo a bajo costo.", "Duplica la velocidad de Gen 4, alcanzando hasta 7 GB/s.", "Utiliza cables SATA para conectarse."],
+          correct: "B",
+          explanation: "Correcta (B): Gen 5 duplica velocidad de Gen 4 (~7 GB/s). A es HDD; C es falso (usa PCIe)."
+        },
+        { text: "En la 'Trinidad del Rendimiento', ¿qué función cumple la memoria RAM?",
+          options: ["Es 'El Motor' que procesa las instrucciones.", "Es 'La Bóveda' donde se guardan los archivos permanentemente.", "Es 'El Taller' que mantiene al procesador abastecido de instrucciones."],
+          correct: "C",
+          explanation: "Correcta (C): RAM es el taller/abastecedor. A es CPU; B es almacenamiento."
+        },
+        { text: "¿Qué medida de seguridad es 'crítica' para evitar destruir componentes sensibles durante el ensamblaje?",
+          options: ["Usar guantes de cocina.", "Controlar la electricidad estática con una pulsera antiestática o tocando metal a tierra.", "Ensamblar el equipo sobre una alfombra de lana."],
+          correct: "B",
+          explanation: "Correcta (B): Descarga electrostática es peligrosa. A no protege; C genera más estática."
+        },
+        { text: "Al instalar el procesador en la placa base, ¿qué se debe identificar para su correcta posición?",
+          options: ["El logotipo de la marca.", "El triángulo de alineación.", "El número de serie en la parte trasera."],
+          correct: "B",
+          explanation: "Correcta (B): Triángulo de alineación en CPU y socket. A y C no son guías de instalación."
+        },
+        { text: "¿Por qué es fundamental instalar el disipador o bloque de refrigeración inmediatamente después del CPU?",
+          options: ["Para que la placa base pese más y no se mueva.", "Para mantener temperaturas óptimas bajo carga y evitar daños térmicos.", "Porque el disipador sostiene al CPU en su lugar mediante pegamento."],
+          correct: "B",
+          explanation: "Correcta (B): Control térmico esencial. A es irrelevante; C es falso."
+        },
+        { text: "¿En qué ranuras se deben instalar generalmente los módulos RAM para aprovechar el 'Dual-Channel'?",
+          options: ["En las ranuras 1 y 2.", "En cualquier ranura disponible al azar.", "En los canales primarios, generalmente las ranuras 2 y 4."],
+          correct: "C",
+          explanation: "Correcta (C): Ranuras 2 y 4 (o 1 y 3 según placa) activan Dual-Channel. A y B podrían no activarlo."
+        },
+        { text: "¿Qué precaución se debe tener al atornillar la placa base al chasis?",
+          options: ["Apretar los tornillos con la máxima fuerza posible.", "No apretar en exceso para evitar fracturar el PCB.", "No usar tornillos, solo cinta adhesiva."],
+          correct: "B",
+          explanation: "Correcta (B): Apretar en exceso puede dañar la placa. A es peligroso; C es incorrecto."
+        },
+        { text: "¿Hacia dónde debe apuntar el ventilador de la Fuente de Alimentación (PSU) al instalarla?",
+          options: ["Hacia el interior del chasis para calentar los componentes.", "Hacia la rejilla de ventilación exterior para garantizar la toma de aire fresco.", "Debe estar tapado por cables para reducir el ruido."],
+          correct: "B",
+          explanation: "Correcta (B): Ventilador hacia rejilla exterior para flujo de aire eficiente. A y C perjudican refrigeración."
+        },
+        { text: "¿Qué ranura PCIe es la recomendada para instalar la tarjeta gráfica (GPU)?",
+          options: ["La ranura más inferior para que tenga más espacio.", "La ranura PCIe x16 superior (más cercana al CPU).", "Cualquier ranura pequeña de expansión."],
+          correct: "B",
+          explanation: "Correcta (B): Ranura x16 superior da máximo ancho de banda. A y C suelen tener menos carriles."
+        },
+        { text: "¿Cuál es el objetivo principal de realizar una gestión de cableado limpia?",
+          options: ["Que el PC se vea bonito para fotos.", "Mejorar dramáticamente el flujo de aire interno y facilitar el mantenimiento.", "Evitar que los cables se salgan de la caja."],
+          correct: "B",
+          explanation: "Correcta (B): Flujo de aire y mantenimiento. A es solo estético; C no es problema real."
+        },
+        { text: "Al encender el PC por primera vez, ¿qué acción es necesaria para que la RAM DDR5 alcance su verdadera frecuencia?",
+          options: ["No hacer nada, el sistema lo hace solo.", "Activar el perfil EXPO (AMD) o XMP (Intel) en la BIOS.", "Formatear el disco duro inmediatamente."],
+          correct: "B",
+          explanation: "Correcta (B): EXPO/XMP en BIOS libera velocidad nominal. A dejaría velocidad base lenta; C no afecta RAM."
+        },
+        { text: "¿Qué software se recomienda específicamente para llevar el procesador al límite y monitorear temperaturas?",
+          options: ["Memtest86.", "Prime95.", "Solitario de Windows."],
+          correct: "B",
+          explanation: "Correcta (B): Prime95 es estrés para CPU. A es para RAM; C no genera carga."
+        },
+        { text: "¿Para qué sirve el programa Memtest86 según el protocolo de pruebas?",
+          options: ["Para medir los FPS en juegos.", "Para verificar exhaustivamente que no haya errores de hardware en los módulos de RAM.", "Para actualizar la BIOS automáticamente."],
+          correct: "B",
+          explanation: "Correcta (B): Memtest86 prueba errores en RAM. A y C no son funciones."
+        },
+        { text: "¿Cuál es una tarea de mantenimiento constante mencionada para asegurar el flujo de aire?",
+          options: ["Limpiar los filtros de polvo regularmente.", "Dejar la tapa lateral abierta siempre.", "Cambiar la fuente de alimentación cada mes."],
+          correct: "A",
+          explanation: "Correcta (A): Limpieza de filtros evita obstrucción. B acumula más polvo; C es innecesario."
+        },
+        { text: "¿Qué concepto describe la selección de piezas que NO se complementan, haciendo que una ralentice a las demás?",
+          options: ["Optimización de costos.", "Cuello de botella.", "Trinity del Rendimiento."],
+          correct: "B",
+          explanation: "Correcta (B): Cuello de botella por desbalance. A es objetivo positivo; C es marco para evitarlo."
+        }
+    ];
+
+    let userAnswers = new Array(20).fill(null);
+    let currentIndex = 0;
+
+    const questionContainer = document.getElementById('questionContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const questionCounterSpan = document.getElementById('questionCounter');
+    const liveScoreSpan = document.getElementById('liveScore');
+    const resultsPanel = document.getElementById('resultsPanel');
+
+    function updateLiveScore() {
+        let correctCount = 0;
+        for (let i = 0; i < userAnswers.length; i++) {
+            if (userAnswers[i] && userAnswers[i] === questionsData[i].correct) correctCount++;
+        }
+        liveScoreSpan.textContent = `✅ Aciertos: ${correctCount} / 20`;
+        return correctCount;
+    }
+
+    function saveAnswer(selectedLetter) {
+        userAnswers[currentIndex] = selectedLetter;
+        updateLiveScore();
+        renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+        const q = questionsData[currentIndex];
+        const selected = userAnswers[currentIndex];
+        const letters = ['A', 'B', 'C'];
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+            const letter = letters[idx];
+            const isChecked = (selected === letter);
+            optionsHtml += `
+                <div class="option" data-letter="${letter}">
+                    <input type="radio" name="question" value="${letter}" id="opt_${letter}" ${isChecked ? 'checked' : ''}>
+                    <label for="opt_${letter}"><strong>${letter})</strong> ${opt}</label>
+                </div>
+            `;
+        });
+
+        let feedbackHtml = '';
+        if (selected) {
+            const isCorrect = (selected === q.correct);
+            const correctLetter = q.correct;
+            const correctText = q.options[letters.indexOf(correctLetter)];
+            const explanation = q.explanation;
+            if (isCorrect) {
+                feedbackHtml = `<div class="feedback correct">✅ <strong>¡Correcto!</strong> ${explanation}</div>`;
+            } else {
+                feedbackHtml = `<div class="feedback incorrect">❌ <strong>Incorrecto.</strong> La respuesta correcta es ${correctLetter}) ${correctText}.<br>${explanation}</div>`;
+            }
+        } else {
+            feedbackHtml = `<div class="feedback" style="border-left-color:#ccc; background:#fef7e8;">⚡ Selecciona una opción para ver la retroalimentación.</div>`;
+        }
+
+        const html = `
+            <div class="question-card">
+                <div class="question-text">${q.text}</div>
+                <div class="options" id="optionsContainer">
+                    ${optionsHtml}
+                </div>
+                ${feedbackHtml}
+            </div>
+        `;
+        questionContainer.innerHTML = html;
+
+        // Event listeners
+        const optionDivs = document.querySelectorAll('.option');
+        optionDivs.forEach(div => {
+            const radio = div.querySelector('input[type="radio"]');
+            const letter = div.getAttribute('data-letter');
+            if (radio) {
+                radio.addEventListener('change', () => {
+                    if (radio.checked) saveAnswer(letter);
+                });
+            }
+            div.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT') {
+                    const radioInside = div.querySelector('input');
+                    if (radioInside && !radioInside.checked) {
+                        radioInside.checked = true;
+                        saveAnswer(letter);
+                    }
+                }
+            });
+        });
+
+        questionCounterSpan.textContent = `Pregunta ${currentIndex+1} / 20`;
+    }
+
+    function showFinalResults() {
+        let correctCount = 0;
+        let detailsHtml = '';
+        for (let i = 0; i < questionsData.length; i++) {
+            const q = questionsData[i];
+            const userAns = userAnswers[i];
+            const isCorrect = (userAns === q.correct);
+            if (isCorrect) correctCount++;
+            const statusIcon = isCorrect ? '✅' : '❌';
+            const userShow = userAns ? userAns : '—';
+            const correctShow = q.correct;
+            detailsHtml += `
+                <div class="result-item">
+                    <span style="min-width: 30px;">${statusIcon}</span>
+                    <span><strong>Pregunta ${i+1}</strong> (Tu respuesta: ${userShow} / Correcta: ${correctShow})</span>
+                </div>
+            `;
+        }
+        const percent = Math.round((correctCount / 20) * 100);
+        resultsPanel.innerHTML = `
+            <h3>📊 Resultado final</h3>
+            <div class="result-summary">🎯 Aciertos: ${correctCount} de 20 (${percent}%)</div>
+            <div class="result-detail">${detailsHtml}</div>
+            <button id="closeResultsBtn" class="btn btn-secondary" style="margin-top: 10px; width:100%;">✖ Cerrar resumen</button>
+        `;
+        resultsPanel.style.display = 'block';
+        document.getElementById('closeResultsBtn')?.addEventListener('click', () => {
+            resultsPanel.style.display = 'none';
+        });
+        alert(`📊 Cuestionario completado.\nAciertos: ${correctCount} de 20 (${percent}%)\nRevisa el resumen detallado en pantalla.`);
+    }
+
+    function nextQuestion() {
+        if (currentIndex < 19) {
+            currentIndex++;
+            renderCurrentQuestion();
+        } else {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if (confirm(`Aún tienes ${unanswered} pregunta(s) sin responder. ¿Deseas finalizar de todas formas? Las no respondidas se contarán como incorrectas.`)) {
+                    showFinalResults();
+                }
+            } else {
+                showFinalResults();
+            }
+        }
+    }
+
+    function prevQuestion() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        } else {
+            alert("Ya estás en la primera pregunta.");
+        }
+    }
+
+    function resetQuiz() {
+        if (confirm("¿Reiniciar todo el cuestionario? Se perderán todas las respuestas.")) {
+            userAnswers = new Array(20).fill(null);
+            currentIndex = 0;
+            resultsPanel.style.display = 'none';
+            updateLiveScore();
+            renderCurrentQuestion();
+        }
+    }
+
+    prevBtn.addEventListener('click', prevQuestion);
+    nextBtn.addEventListener('click', nextQuestion);
+    resetBtn.addEventListener('click', resetQuiz);
+
+    renderCurrentQuestion();
+    updateLiveScore();
+</script>
+</body>
+</html>
